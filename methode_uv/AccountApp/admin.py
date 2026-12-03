@@ -18,4 +18,19 @@ class PatientAdmin(admin.ModelAdmin):
     list_display = ("username", "first_name", "last_name", "national_id", "phone", "birth_date")
     search_fields = ("username", "first_name", "last_name", "national_id", "phone")
 
-admin.site.register(User, UserAdmin)
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    """Admin du modèle User : hérite de UserAdmin, donc le mot de passe est toujours haché."""
+
+    # Formulaire de création : on garde les champs de UserAdmin
+    # (username, password1, password2) et on ajoute prénom, nom et e-mail.
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            "Informations personnelles",
+            {
+                "classes": ("wide",),
+                "fields": ("first_name", "last_name", "email"),
+            },
+        ),
+    )
+
