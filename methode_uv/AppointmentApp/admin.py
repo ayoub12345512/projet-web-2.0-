@@ -3,7 +3,7 @@ from .models import Appointment
 
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
-    list_display = ("patient", "doctor", "appointment_date", "status", "duration_minutes")
-    list_filter = ("status", "appointment_date", "doctor")
-    search_fields = ("patient__username", "doctor__username", "reason")
+    list_display = ("patient", "doctor", "appointment_date")
+    list_filter = ("status",)
+    search_fields = ("patient__username", "doctor__username")
     date_hierarchy = "appointment_date"
